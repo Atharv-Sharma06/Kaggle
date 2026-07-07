@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background: #04060f;
+  --foreground: #e6edf7;
+  --muted: #8b98ad;
+  --glass: rgba(13, 20, 38, 0.62);
+  --glass-border: rgba(120, 160, 255, 0.14);
+  --accent: #60a5fa;
+  --accent-2: #5eead4;
+}
+
+:root.light {
+  --background: #eef2f9;
+  --foreground: #101623;
+  --muted: #5a6578;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(30, 60, 120, 0.14);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glow {
+  box-shadow: 0 0 24px rgba(96, 165, 250, 0.12), 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 160, 255, 0.35) transparent;
+}
+
+@keyframes float-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.float-in { animation: float-in 0.35s ease-out both; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+.glass-strong {
+  background: color-mix(in srgb, var(--background) 88%, #16213f);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
